@@ -119,6 +119,12 @@ def register_owner_commands(bot: Client):
                 ],
                 required=False,                
             ),
+            Option(
+                name='is_cpu_assisted',
+                description='If TAS was made w/ AI assistance',
+                type=OptionType.BOOLEAN,
+                required=False,                    
+            ),
         ],
 
         #default_member_permissions=Permissions.ADMINISTRATOR    
