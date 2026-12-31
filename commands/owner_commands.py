@@ -119,6 +119,12 @@ def register_owner_commands(bot: Client):
                 ],
                 required=False,                
             ),
+            Option(
+                name='is_cpu_assisted',
+                description='If TAS was made w/ AI assistance',
+                type=OptionType.BOOLEAN,
+                required=False,                    
+            ),
         ],
 
         #default_member_permissions=Permissions.ADMINISTRATOR    
@@ -165,6 +171,7 @@ def register_owner_commands(bot: Client):
         # TODO: make a check tags function and update tags function
 
         ver = kwargs.get('ver', 'NTSC1.02')
+        is_cpu_assisted = kwargs.get('is_cpu_assisted', False)
         
         score_str = '{:.2f}'.format(score)
         # TODO: raise exceptions
@@ -189,7 +196,7 @@ def register_owner_commands(bot: Client):
 
 
         conn = connect()
-        sql_q = f"INSERT INTO btt_table VALUES('{char}', '{stage}', '{player}', {score_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, {is_debug}, '{tags_str}', '{ver}');"
+        sql_q = f"INSERT INTO btt_table VALUES('{char}', '{stage}', '{player}', {score_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, {is_debug}, '{tags_str}', '{ver}', {is_cpu_assisted});"
         cur = conn.cursor()
         cur.execute(sql_q)
         conn.commit()
@@ -346,6 +353,12 @@ def register_owner_commands(bot: Client):
                 ],
                 required=False,                
             ),
+            Option(
+                name='is_cpu_assisted',
+                description='If TAS was made w/ AI assistance',
+                type=OptionType.BOOLEAN,
+                required=False,                    
+            ),
         ],
 
         #default_member_permissions=Permissions.ADMINISTRATOR    
@@ -385,7 +398,8 @@ def register_owner_commands(bot: Client):
         # TODO: make a check tags function and update tags function
 
         ver = kwargs.get('ver', 'NTSC1.02')
-        
+        is_cpu_assisted = kwargs.get('is_cpu_assisted', False)
+                                     
         score_ft_str = '{:.1f}'.format(score_ft)
         score_m_str = '{:.1f}'.format(score_m)
 
@@ -408,7 +422,7 @@ def register_owner_commands(bot: Client):
 
 
         conn = connect()
-        sql_q = f"INSERT INTO hrc_table VALUES('{char}', '{player}', {score_ft_str}, {score_m_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, '{tags_str}', '{ver}');"
+        sql_q = f"INSERT INTO hrc_table VALUES('{char}', '{player}', {score_ft_str}, {score_m_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, '{tags_str}', '{ver}', {is_cpu_assisted});"
         cur = conn.cursor()
         cur.execute(sql_q)
 
@@ -519,6 +533,12 @@ def register_owner_commands(bot: Client):
                 ],
                 required=False,                
             ),
+            Option(
+                name='is_cpu_assisted',
+                description='If TAS was made w/ AI assistance',
+                type=OptionType.BOOLEAN,
+                required=False,                    
+            ),
         ],
 
         #default_member_permissions=Permissions.ADMINISTRATOR    
@@ -558,7 +578,7 @@ def register_owner_commands(bot: Client):
         # TODO: make a check tags function and update tags function
 
         ver = kwargs.get('ver', 'NTSC1.02')
-        
+        is_cpu_assisted = kwargs.get('is_cpu_assisted', False)
 
 
         # TODO: raise exceptions
@@ -579,7 +599,7 @@ def register_owner_commands(bot: Client):
 
 
         conn = connect()
-        sql_q = f"INSERT INTO ten_mm_table VALUES('{char}', '{player}', {score_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, '{tags_str}', '{ver}');"
+        sql_q = f"INSERT INTO ten_mm_table VALUES('{char}', '{player}', {score_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, '{tags_str}', '{ver}', {is_cpu_assisted});"
         cur = conn.cursor()
         cur.execute(sql_q)
 
@@ -712,6 +732,12 @@ def register_owner_commands(bot: Client):
                 ],
                 required=False,                
             ),
+            Option(
+                name='is_cpu_assisted',
+                description='If TAS was made w/ AI assistance',
+                type=OptionType.BOOLEAN,
+                required=False,                    
+            ),
         ],
 
         #default_member_permissions=Permissions.ADMINISTRATOR    
@@ -752,7 +778,7 @@ def register_owner_commands(bot: Client):
         # TODO: make a check tags function and update tags function
 
         ver = kwargs.get('ver', 'NTSC1.02')
-        
+        is_cpu_assisted = kwargs.get('is_cpu_assisted', False)
 
 
         # TODO: raise exceptions
@@ -776,7 +802,7 @@ def register_owner_commands(bot: Client):
         description_lines = []
 
         conn = connect()
-        sql_q = f"INSERT INTO event_table VALUES({event_id}, '{player}', '{event_type}', {score}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, '{tags_str}', '{ver}');"
+        sql_q = f"INSERT INTO event_table VALUES({event_id}, '{player}', '{event_type}', {score}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, '{tags_str}', '{ver}', {is_cpu_assisted});"
         cur = conn.cursor()
         cur.execute(sql_q)
 
