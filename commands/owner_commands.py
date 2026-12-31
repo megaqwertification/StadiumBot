@@ -196,7 +196,7 @@ def register_owner_commands(bot: Client):
 
 
         conn = connect()
-        sql_q = f"INSERT INTO btt_table VALUES('{char}', '{stage}', '{player}', {score_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, {is_debug}, '{tags_str}', '{ver}', {is_cpu_assisted});"
+        sql_q = f"INSERT INTO btt_table (character, stage, player, score, sources, date, tas, emulator, debug, tags, ver, is_cpu_assisted ) VALUES('{char}', '{stage}', '{player}', {score_str}, '{sources_str}', '{date} America/Toronto', {is_tas}, {is_emulator}, {is_debug}, '{tags_str}', '{ver}', {is_cpu_assisted});"
         cur = conn.cursor()
         cur.execute(sql_q)
         conn.commit()
